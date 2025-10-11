@@ -1,0 +1,19 @@
+<h1>Inventory</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>ชื่อ Character</th>
+        <th>ชื่อ Item</th>
+        <th>จำนวน</th>
+    </tr>
+    
+    <% data.forEach(i => { %>
+        <tr>
+            <td><%= i.inventory_id %></td>
+            <td><%= i.character_name %></td>
+            <td><%= i.item_name %></td>
+            <td><%= i.quantity %></td>
+        </tr>
+    <% }); %>
+</table>

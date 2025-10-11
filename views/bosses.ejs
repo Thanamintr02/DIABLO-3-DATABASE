@@ -1,0 +1,15 @@
+<h1>Bosses</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Special Attack</th>
+    </tr>
+    
+    <% data.forEach(b => { %>
+        <tr>
+            <td><%= b.boss_id %></td>
+            <td><%= b.special_attack %></td>
+        </tr>
+    <% }); %>
+</table>

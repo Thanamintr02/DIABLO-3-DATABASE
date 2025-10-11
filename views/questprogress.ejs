@@ -1,0 +1,21 @@
+<h1>Quest Progress</h1>
+
+<table>
+    <tr>
+        <th>Quest ID</th>
+        <th>ชื่อ Quest</th>
+        <th>Character</th>
+        <th>สถานะ</th>
+        <th>Completed?</th>
+    </tr>
+    
+    <% data.forEach(qp => { %>
+        <tr>
+            <td><%= qp.quest_id %></td>
+            <td><%= qp.quest_name %></td>
+            <td><%= qp.character_name %></td>
+            <td><%= qp.progress_state %></td>
+            <td><%= qp.completion_flag == 1 ? 'Yes' : 'No' %></td>
+        </tr>
+    <% }); %>
+</table>

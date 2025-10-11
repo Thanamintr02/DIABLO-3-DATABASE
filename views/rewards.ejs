@@ -1,0 +1,26 @@
+<h1>Quest Rewards</h1>
+
+<p>รายการรางวัลที่ได้รับจากภารกิจ</p>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>ภารกิจที่ได้รับ</th>
+        <th>ชนิดรางวัล</th>
+        <th>มูลค่า (XP/Gold)</th>
+        <th>คำอธิบาย</th>
+    </tr>
+    
+    <% data.forEach(r => { %>
+        <tr>
+            <td><%= r.reward_id %></td>
+            <td><%= r.quest_name %></td>
+            <td><%= r.reward_type %></td>
+            <td><%= r.value || '-' %></td>
+            <td><%= r.description %></td>
+        </tr>
+    <% }); %>
+</table>
+
+<hr>
+<h2><a href="/rewarditems">🔗 ดูรายละเอียด Item Rewards ที่นี่</a></h2>

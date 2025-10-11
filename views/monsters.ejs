@@ -1,0 +1,23 @@
+<h1>Monsters</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>ชื่อ Monster</th>
+        <th>Level</th>
+        <th>HP</th>
+        <th>Attack</th>
+        <th>Defense</th>
+    </tr>
+    
+    <% data.forEach(m => { %>
+        <tr>
+            <td><%= m.monster_id %></td>
+            <td><%= m.name %></td>
+            <td><%= m.level %></td>
+            <td><%= m.hp %></td>
+            <td><%= m.attack %></td>
+            <td><%= m.defense %></td>
+        </tr>
+    <% }); %>
+</table>

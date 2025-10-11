@@ -1,0 +1,27 @@
+
+<h1>Game Characters</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Level</th>
+        <th>HP</th>
+        <th>Mana</th>
+        <th>Player ID</th>
+        <th>Class Name</th>
+    </tr>
+    
+    <% data.forEach(char => { %>
+        <tr>
+            <td><%= char.character_id %></td>
+            <td><%= char.name %></td>
+            <td><%= char.level %></td>
+            <td><%= char.hp %></td>
+            <td><%= char.mana %></td>
+            <td><%= char.player_id %></td>
+            <td><%= char.class_name %></td>
+        </tr>
+    <% }); %>
+
+</table>

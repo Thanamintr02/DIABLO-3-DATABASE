@@ -1,0 +1,24 @@
+<h1>Items</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>ชื่อ Item</th>
+        <th>ชนิด</th>
+        <th>Rarity</th>
+        <th>Stats</th>
+        <th>คำอธิบาย</th>
+    </tr>
+    
+    <% data.forEach(item => { %>
+        <% const rarityClass = 'Rarity-' + item.rarity.replace(/ /g, '-'); %>
+        <tr>
+            <td><%= item.item_id %></td>
+            <td class="<%= rarityClass %>"><%= item.item_name %></td>
+            <td><%= item.item_type %></td>
+            <td class="<%= rarityClass %>"><%= item.rarity %></td>
+            <td><%= item.stats %></td>
+            <td><%= item.description %></td>
+        </tr>
+    <% }); %>
+</table>

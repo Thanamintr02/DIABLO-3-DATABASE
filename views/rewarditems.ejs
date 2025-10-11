@@ -1,0 +1,23 @@
+<h1>Reward Item Details</h1>
+
+<p>รายการไอเทมที่ถูกมอบให้เป็นรางวัล</p>
+
+<table>
+    <tr>
+        <th>Reward ID</th>
+        <th>Item ID</th>
+        <th>ชื่อ Item</th>
+        <th>จำนวน</th>
+        <th>ประเภทรางวัล</th>
+    </tr>
+    
+    <% data.forEach(ri => { %>
+        <tr>
+            <td><%= ri.reward_id %></td>
+            <td><%= ri.item_id %></td>
+            <td><%= ri.item_name %></td>
+            <td><%= ri.quantity %></td>
+            <td><%= ri.reward_type %></td>
+        </tr>
+    <% }); %>
+</table>

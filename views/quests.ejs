@@ -1,0 +1,19 @@
+<h1>Quests</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>ชื่อ Quest</th>
+        <th>คำอธิบาย</th>
+        <th>Level ที่ต้องการ</th>
+    </tr>
+    
+    <% data.forEach(q => { %>
+        <tr>
+            <td><%= q.quest_id %></td>
+            <td><%= q.quest_name %></td>
+            <td><%= q.description %></td>
+            <td><%= q.required_level %></td>
+        </tr>
+    <% }); %>
+</table>

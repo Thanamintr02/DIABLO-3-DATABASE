@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= pageTitle %></title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Fondamento&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* CSS Theme */
+      :root {
+        --diablo-red: #8b0000; /* สีแดงเข้ม (เลือด) */
+        --diablo-dark: #121212; /* สีดำสนิท */
+        --diablo-black: #0a0a0a; /* สีดำสุด ๆ */
+        --diablo-gold: #ffc200; /* สีทองสำหรับหัวข้อ */
+        --diablo-text: #ccc; /* สีข้อความทั่วไป */
+        --diablo-border: #444; /* สีเส้นขอบ */
+      }
+
+      body {
+        /* ใช้รูปภาพเป็นพื้นหลัง */
+        background-image: url("/dia3.jpg"); /* ปรับ path ให้ตรงกับที่เก็บไฟล์ */
+        background-size: cover; /* ยืด/หด ให้เต็มหน้าจอ */
+        background-position: center; /* จัดกึ่งกลางรูปภาพ */
+        background-attachment: fixed; /* ทำให้รูปภาพอยู่กับที่เมื่อ scroll */
+        background-color: var(--diablo-black);
+
+        font-family: "Fondamento", cursive, sans-serif;
+        background-color: var(--diablo-black);
+        color: var(--diablo-text);
+        margin: 0;
+        display: flex;
+        min-height: 100vh;
+
+        .container {
+          display: flex;
+          width: 90%;
+          max-width: 1400px;
+          margin: 40px auto;
+          /* เพิ่มพื้นหลังแบบโปร่งแสงให้เนื้อหาหลัก */
+          background-color: rgba(10, 10, 10, 0.9); /* สีดำโปร่งแสง 90% */
+          border: 1px solid var(--diablo-border);
+          box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .sidebar h3 {
+          /* ใช้ฟอนต์ Cinzel สำหรับหัวข้อหลัก */
+          font-family: "Cinzel", serif;
+          color: var(--diablo-gold);
+          border-bottom: 2px solid var(--diablo-border);
+          padding-bottom: 10px;
+          margin-bottom: 20px;
+          text-shadow: 0 0 5px rgba(255, 194, 0, 0.5); /* เพิ่มเงาสีทอง */
+        }
+
+        th {
+          /* ใช้ฟอนต์ Cinzel สำหรับหัวตาราง */
+          font-family: "Cinzel", serif;
+          background-color: #383838;
+          color: var(--diablo-gold);
+          text-transform: uppercase;
+        }
+      }
+
+      /* Sidebar (เมนูด้านซ้าย) */
+      .sidebar {
+        width: 250px;
+        background-color: var(--diablo-dark); /* สีทึบกว่าเพื่อเน้นเมนู */
+        padding: 20px;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+      }
+
+      .sidebar a {
+        color: var(--diablo-text);
+        padding: 10px 15px;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 5px;
+        border-left: 3px solid transparent;
+        transition: background-color 0.3s, color 0.3s;
+      }
+
+      .sidebar a:hover {
+        background-color: var(--diablo-red);
+        color: white;
+      }
+
+      .sidebar a.active {
+        background-color: var(--diablo-red);
+        border-left-color: var(--diablo-gold);
+        color: white;
+        font-weight: bold;
+      }
+
+      .sidebar h3 {
+        font-family: "Cinzel", serif;
+        color: var(--diablo-gold);
+        text-align: center;
+        margin-top: 0;
+        border-bottom: 2px solid var(--diablo-red);
+        padding-bottom: 15px;
+      }
+
+      /* Content Area */
+      .content {
+        flex-grow: 1;
+        padding: 20px 40px;
+      }
+
+      .content h1 {
+        font-family: "Cinzel", serif;
+        color: var(--diablo-gold);
+        border-bottom: 2px solid var(--diablo-red);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 5px rgba(255, 194, 0, 0.5);
+      }
+
+      /* Table Styling (เหมือนเดิม) */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      }
+      th,
+      td {
+        padding: 12px 15px;
+        text-align: left;
+        border: 1px solid var(--diablo-border);
+      }
+
+      th {
+        font-family: "Cinzel", serif;
+        background-color: var(--diablo-red); /* หัวตารางเป็นสีแดงเข้ม */
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      tr:nth-child(even) {
+        background-color: #2a2a2a;
+      }
+
+      tr:hover {
+        background-color: #383838;
+        cursor: pointer;
+      }
+
+      /* Rarity colors */
+      .Rarity-Legendary {
+        color: #ffc200;
+        font-weight: bold;
+      }
+      .Rarity-Epic {
+        color: #a335ee;
+        font-weight: bold;
+      }
+      .Rarity-Rare {
+        color: #0070dd;
+      }
+      .Rarity-Uncommon {
+        color: #00ff00;
+      }
+      .Rarity-Common {
+        color: var(--diablo-text);
+      }
+      .Rarity-Basic {
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="container"> 
+
+    <div class="sidebar">
+      <h3>Diablo 3</h3>
+      <a href="/players" class="<%= activePage === 'Players' ? 'active' : '' %>"
+       
+        >Players</a
+      >
+      <a
+        href="/characters"
+        class="<%= activePage === 'Characters' ? 'active' : '' %>"
+        >Game Characters</a
+      >
+      <a href="/items" class="<%= activePage === 'Items' ? 'active' : '' %>"
+        >Items</a
+      >
+      <a
+        href="/monsters"
+        class="<%= activePage === 'Monsters' ? 'active' : '' %>"
+        >Monsters</a
+      >
+      <a href="/bosses" class="<%= activePage === 'Bosses' ? 'active' : '' %>"
+        >Bosses</a
+      >
+      <a
+        href="/inventory"
+        class="<%= activePage === 'Inventory' ? 'active' : '' %>"
+        >Inventory</a
+      >
+      <a href="/skills" class="<%= activePage === 'Skills' ? 'active' : '' %>"
+        >Skills</a
+      >
+      <a href="/quests" class="<%= activePage === 'Quests' ? 'active' : '' %>"
+        >Quests</a
+      >
+      <a
+        href="/questprogress"
+        class="<%= activePage === 'QuestProgress' ? 'active' : '' %>"
+        >Quest Progress</a
+      >
+      <a href="/rewards" class="<%= activePage === 'Rewards' ? 'active' : '' %>"
+        >Rewards & Items</a
+      >
+    </div>
+
+    <div class="content"><%- body %></div>
+  </body>
+</html>
